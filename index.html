@@ -1,0 +1,805 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MEKVORA F | Explore Review Create</title>
+
+<meta name="description" content="MEKVORA F - Product Reviews, Unboxing, DIY Electronics and How To Make Projects.">
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ scroll-behavior:smooth;
+}
+
+body{
+ background:#090909;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ line-height:1.6;
+}
+
+:root{
+ --red:#ff3030;
+ --dark:#090909;
+ --card:#171717;
+ --gray:#aaa;
+}
+
+a{
+ text-decoration:none;
+ color:inherit;
+}
+
+header{
+ background:#111;
+ border-bottom:1px solid #292929;
+ padding:15px 7%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ z-index:100;
+}
+
+.logo{
+ color:var(--red);
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:1px;
+}
+
+nav{
+ display:flex;
+ gap:20px;
+}
+
+nav a{
+ font-size:13px;
+ color:#ddd;
+ transition:.3s;
+}
+
+nav a:hover{
+ color:var(--red);
+}
+
+.menu{
+ display:none;
+ background:none;
+ border:0;
+ color:white;
+ font-size:25px;
+ cursor:pointer;
+}
+
+.hero{
+ min-height:430px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:70px 15px;
+ background:
+ radial-gradient(ellipse at center,#321010 0%,#151010 40%,#090909 80%);
+}
+
+.hero h1{
+ font-size:clamp(35px,7vw,65px);
+ font-weight:900;
+ line-height:1.2;
+}
+
+.hero h1 span{
+ color:var(--red);
+}
+
+.hero p{
+ color:#bbb;
+ margin:18px 0 28px;
+}
+
+.btn{
+ display:inline-block;
+ background:var(--red);
+ color:white;
+ padding:12px 23px;
+ border-radius:5px;
+ font-weight:bold;
+ font-size:13px;
+ transition:.3s;
+}
+
+.btn:hover{
+ background:#c90000;
+ transform:translateY(-2px);
+}
+
+.btn-outline{
+ border:1px solid var(--red);
+ color:var(--red);
+ background:transparent;
+}
+
+section{
+ padding:65px 7%;
+}
+
+.section-title{
+ text-align:center;
+ margin-bottom:35px;
+}
+
+.section-title h2{
+ font-size:29px;
+}
+
+.section-title span{
+ color:var(--red);
+}
+
+.section-title p{
+ color:var(--gray);
+ font-size:13px;
+ margin-top:5px;
+}
+
+.about{
+ text-align:center;
+ max-width:800px;
+ margin:auto;
+}
+
+.about p{
+ color:#bbb;
+ font-size:15px;
+}
+
+.categories{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:15px;
+}
+
+.category{
+ background:var(--card);
+ border:1px solid #292929;
+ padding:25px 12px;
+ text-align:center;
+ border-radius:10px;
+ transition:.3s;
+}
+
+.category:hover{
+ border-color:var(--red);
+ transform:translateY(-5px);
+}
+
+.category .symbol{
+ font-size:30px;
+ color:var(--red);
+ margin-bottom:10px;
+}
+
+.category h3{
+ font-size:15px;
+}
+
+.category p{
+ color:#999;
+ font-size:12px;
+ margin-top:7px;
+}
+
+.filters{
+ display:flex;
+ justify-content:center;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:25px;
+}
+
+.filter{
+ background:#1b1b1b;
+ border:1px solid #333;
+ color:#fff;
+ padding:9px 15px;
+ border-radius:5px;
+ cursor:pointer;
+}
+
+.filter.active,
+.filter:hover{
+ background:var(--red);
+ border-color:var(--red);
+}
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.card{
+ background:var(--card);
+ border:1px solid #292929;
+ border-radius:10px;
+ overflow:hidden;
+ transition:.3s;
+}
+
+.card:hover{
+ transform:translateY(-5px);
+ border-color:var(--red);
+}
+
+.card-img{
+ width:100%;
+ height:175px;
+ background:#222;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:#777;
+ font-size:45px;
+}
+
+.card-content{
+ padding:18px;
+}
+
+.tag{
+ color:var(--red);
+ font-size:11px;
+ font-weight:bold;
+ text-transform:uppercase;
+}
+
+.card h3{
+ font-size:17px;
+ margin:8px 0;
+}
+
+.card p{
+ color:#aaa;
+ font-size:13px;
+ margin-bottom:15px;
+}
+
+.read{
+ color:var(--red);
+ font-size:13px;
+ font-weight:bold;
+}
+
+.video-box{
+ background:#151515;
+ border:1px solid #333;
+ border-radius:10px;
+ padding:35px 15px;
+ text-align:center;
+}
+
+.video-box p{
+ color:#aaa;
+ margin:10px 0 20px;
+}
+
+.subscribe{
+ text-align:center;
+ background:linear-gradient(120deg,#260909,#111);
+}
+
+.subscribe h2{
+ font-size:30px;
+}
+
+.subscribe span{
+ color:var(--red);
+}
+
+.subscribe p{
+ color:#bbb;
+ margin:12px 0 25px;
+}
+
+.contact{
+ text-align:center;
+}
+
+.contact p{
+ color:#aaa;
+ margin-bottom:20px;
+}
+
+footer{
+ background:#050505;
+ border-top:1px solid #292929;
+ padding:30px 7%;
+ text-align:center;
+ color:#888;
+ font-size:12px;
+}
+
+footer strong{
+ color:var(--red);
+ font-size:20px;
+}
+
+.social{
+ margin:15px 0;
+}
+
+.social a{
+ margin:0 10px;
+ color:#ddd;
+}
+
+.social a:hover{
+ color:var(--red);
+}
+
+.hidden{
+ display:none!important;
+}
+
+@media(max-width:800px){
+ .categories{
+  grid-template-columns:repeat(2,1fr);
+ }
+ .cards{
+  grid-template-columns:repeat(2,1fr);
+ }
+}
+
+@media(max-width:600px){
+
+ header{
+  padding:13px 5%;
+ }
+
+ .menu{
+  display:block;
+ }
+
+ nav{
+  display:none;
+  position:absolute;
+  top:60px;
+  left:0;
+  width:100%;
+  background:#111;
+  padding:20px;
+  flex-direction:column;
+  text-align:center;
+  border-bottom:1px solid #333;
+ }
+
+ nav.show{
+  display:flex;
+ }
+
+ .hero{
+  min-height:370px;
+ }
+
+ .categories{
+  grid-template-columns:repeat(2,1fr);
+ }
+
+ .cards{
+  grid-template-columns:1fr;
+ }
+
+ section{
+  padding:45px 5%;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+ <div class="logo">MEKVORA F</div>
+
+ <button class="menu" id="menuBtn"
+ aria-label="Open menu">☰</button>
+
+ <nav id="navigation">
+  <a href="#home">HOME</a>
+  <a href="#about">ABOUT</a>
+  <a href="#categories">CATEGORIES</a>
+  <a href="#projects">PROJECTS</a>
+  <a href="#videos">VIDEOS</a>
+  <a href="#contact">CONTACT</a>
+ </nav>
+
+</header>
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+ <div>
+
+  <h1>EXPLORE.<br>
+  <span>REVIEW. CREATE.</span></h1>
+
+  <p>
+  Product Reviews | Unboxing | DIY Electronics
+  </p>
+
+  <a href="#projects" class="btn">
+  EXPLORE CONTENT
+  </a>
+
+ </div>
+
+</div>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+ <div class="section-title">
+  <h2>ABOUT <span>MEKVORA F</span></h2>
+  <p>Welcome to our digital world</p>
+ </div>
+
+ <div class="about">
+
+  <p>
+  MEKVORA F is a technology and creative
+  electronics platform where you can explore
+  online product reviews, honest unboxing,
+  DIY electronics projects and step-by-step
+  How To Make tutorials.
+
+  Our goal is to make technology interesting,
+  useful and easy to understand.
+  </p>
+
+ </div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section id="categories">
+
+ <div class="section-title">
+  <h2>EXPLORE <span>CATEGORIES</span></h2>
+  <p>Discover what interests you</p>
+ </div>
+
+ <div class="categories">
+
+  <div class="category">
+   <div class="symbol">📱</div>
+   <h3>PRODUCT REVIEWS</h3>
+   <p>Explore online products</p>
+  </div>
+
+  <div class="category">
+   <div class="symbol">📦</div>
+   <h3>UNBOXING</h3>
+   <p>Discover new gadgets</p>
+  </div>
+
+  <div class="category">
+   <div class="symbol">🔌</div>
+   <h3>DIY ELECTRONICS</h3>
+   <p>Creative electronics projects</p>
+  </div>
+
+  <div class="category">
+   <div class="symbol">🛠️</div>
+   <h3>HOW TO MAKE</h3>
+   <p>Step-by-step tutorials</p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+ <div class="section-title">
+  <h2>LATEST <span>CONTENT</span></h2>
+  <p>Explore our reviews and projects</p>
+ </div>
+
+ <div class="filters">
+
+  <button class="filter active" data-filter="all">
+  ALL
+  </button>
+
+  <button class="filter" data-filter="review">
+  REVIEWS
+  </button>
+
+  <button class="filter" data-filter="unboxing">
+  UNBOXING
+  </button>
+
+  <button class="filter" data-filter="diy">
+  DIY PROJECTS
+  </button>
+
+  <button class="filter" data-filter="howto">
+  HOW TO MAKE
+  </button>
+
+ </div>
+
+ <div class="cards" id="contentCards">
+
+  <article class="card" data-category="review">
+
+   <div class="card-img">📱</div>
+
+   <div class="card-content">
+    <span class="tag">PRODUCT REVIEW</span>
+    <h3>Smartphone Review</h3>
+    <p>Explore product features, performance and value.</p>
+    <a href="#videos" class="read">WATCH VIDEO →</a>
+   </div>
+
+  </article>
+
+  <article class="card" data-category="unboxing">
+
+   <div class="card-img">📦</div>
+
+   <div class="card-content">
+    <span class="tag">UNBOXING</span>
+    <h3>New Gadget Unboxing</h3>
+    <p>Discover what's inside the box.</p>
+    <a href="#videos" class="read">WATCH VIDEO →</a>
+   </div>
+
+  </article>
+
+  <article class="card" data-category="diy">
+
+   <div class="card-img">🔋</div>
+
+   <div class="card-content">
+    <span class="tag">DIY ELECTRONICS</span>
+    <h3>Electronics Projects</h3>
+    <p>Explore creative and educational projects.</p>
+    <a href="#videos" class="read">WATCH VIDEO →</a>
+   </div>
+
+  </article>
+
+  <article class="card" data-category="howto">
+
+   <div class="card-img">💡</div>
+
+   <div class="card-content">
+    <span class="tag">HOW TO MAKE</span>
+    <h3>DIY Tutorial</h3>
+    <p>Learn how electronic projects are created.</p>
+    <a href="#videos" class="read">WATCH VIDEO →</a>
+   </div>
+
+  </article>
+
+  <article class="card" data-category="review">
+
+   <div class="card-img">🎧</div>
+
+   <div class="card-content">
+    <span class="tag">PRODUCT REVIEW</span>
+    <h3>Gadget Accessories</h3>
+    <p>Explore useful electronic accessories.</p>
+    <a href="#videos" class="read">WATCH VIDEO →</a>
+   </div>
+
+  </article>
+
+  <article class="card" data-category="unboxing">
+
+   <div class="card-img">⌚</div>
+
+   <div class="card-content">
+    <span class="tag">UNBOXING</span>
+    <h3>Latest Tech Products</h3>
+    <p>Check out new products and accessories.</p>
+    <a href="#videos" class="read">WATCH VIDEO →</a>
+   </div>
+
+  </article>
+
+ </div>
+
+</section>
+
+<!-- YOUTUBE -->
+
+<section id="videos">
+
+ <div class="section-title">
+  <h2>OUR <span>YOUTUBE VIDEOS</span></h2>
+  <p>Watch, learn and explore</p>
+ </div>
+
+ <div class="video-box">
+
+  <div style="font-size:55px;color:#ff3030;">
+  ▶
+  </div>
+
+  <h2>WATCH ON YOUTUBE</h2>
+
+  <p>
+  Explore our latest product reviews,
+  unboxing and DIY electronics videos.
+  </p>
+
+  <a href="https://www.youtube.com/"
+  target="_blank" class="btn">
+  VISIT CHANNEL
+  </a>
+
+ </div>
+
+</section>
+
+<!-- SUBSCRIBE -->
+
+<section class="subscribe">
+
+ <h2>JOIN <span>MEKVORA F</span></h2>
+
+ <p>
+ Stay updated with new reviews,
+ unboxing and creative projects.
+ </p>
+
+ <a href="https://www.youtube.com/"
+ target="_blank" class="btn">
+ SUBSCRIBE ON YOUTUBE
+ </a>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+ <div class="section-title">
+  <h2>CONTACT <span>US</span></h2>
+  <p>Let's connect</p>
+ </div>
+
+ <p>
+ For business enquiries and collaborations:
+ </p>
+
+ <a class="btn"
+ href="mailto:your-email@gmail.com">
+ SEND EMAIL
+ </a>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+ <strong>MEKVORA F</strong>
+
+ <div class="social">
+
+  <a href="https://www.youtube.com/"
+  target="_blank">YouTube</a>
+
+  <a href="https://www.instagram.com/"
+  target="_blank">Instagram</a>
+
+ </div>
+
+ <p>
+ EXPLORE • REVIEW • UNBOX • CREATE
+ </p>
+
+ <p style="margin-top:12px;">
+ © <span id="year"></span> MEKVORA F.
+ All Rights Reserved.
+ </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MOBILE MENU
+
+const menuBtn =
+document.getElementById("menuBtn");
+
+const navigation =
+document.getElementById("navigation");
+
+menuBtn.addEventListener("click",function(){
+
+ navigation.classList.toggle("show");
+
+});
+
+// CLOSE MENU AFTER CLICK
+
+document.querySelectorAll("nav a").forEach(link=>{
+
+ link.addEventListener("click",function(){
+  navigation.classList.remove("show");
+ });
+
+});
+
+// CONTENT FILTER
+
+const filters =
+document.querySelectorAll(".filter");
+
+const cards =
+document.querySelectorAll(".card");
+
+filters.forEach(button=>{
+
+ button.addEventListener("click",function(){
+
+  filters.forEach(btn=>{
+   btn.classList.remove("active");
+  });
+
+  this.classList.add("active");
+
+  const category =
+  this.getAttribute("data-filter");
+
+  cards.forEach(card=>{
+
+   if(category==="all" ||
+   card.getAttribute("data-category")===category){
+
+    card.classList.remove("hidden");
+
+   }else{
+
+    card.classList.add("hidden");
+
+   }
+
+  });
+
+ });
+
+});
+
+// AUTOMATIC COPYRIGHT YEAR
+
+document.getElementById("year")
+.textContent=new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
